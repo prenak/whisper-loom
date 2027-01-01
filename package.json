@@ -1,6 +1,6 @@
 {
   "name": "whisper-loom",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fast, local-first macOS push-to-talk dictation powered by local oMLX or OpenRouter",
   "license": "MIT",
   "author": "Preetesh Nayak",
@@ -38,6 +38,8 @@
     "build:renderer": "vite build",
     "build": "pnpm run build:helper && pnpm run build:main && pnpm run build:renderer",
     "package:mac": "pnpm run build && pnpm run build:icon && node scripts/package-mac.mjs",
+    "package:dmg": "node scripts/package-dmg.mjs",
+    "package:release": "pnpm run package:mac && pnpm run package:dmg",
     "dev": "pnpm run build && electron .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

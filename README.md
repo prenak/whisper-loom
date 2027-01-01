@@ -13,7 +13,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-b4f24c?style=flat-square&labelColor=132116" /></a>
   <img alt="Platform: macOS Apple Silicon" src="https://img.shields.io/badge/macOS-Apple%20Silicon-b4f24c?style=flat-square&labelColor=132116" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.8-b4f24c?style=flat-square&labelColor=132116" />
-  <img alt="Electron" src="https://img.shields.io/badge/Electron-35-b4f24c?style=flat-square&labelColor=132116" />
+  <img alt="Electron" src="https://img.shields.io/badge/Electron-42-b4f24c?style=flat-square&labelColor=132116" />
   <a href="https://github.com/prenak/whisper-loom/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/prenak/whisper-loom/actions/workflows/ci.yml/badge.svg" /></a>
 </p>
 
@@ -45,7 +45,26 @@ See [SECURITY.md](SECURITY.md) and [docs/architecture.md](docs/architecture.md) 
 
 ---
 
-## Requirements
+## Download & Install (No Coding Required)
+
+You do **not** need Node.js, pnpm, Git, or Xcode to use Whisper Loom.
+
+1. **Download** the latest macOS installer (`Whisper-Loom-*-arm64.dmg`) from [GitHub Releases](https://github.com/prenak/whisper-loom/releases/latest) (requires **Apple Silicon Mac**: M1, M2, M3, M4, or newer).
+2. **Install:** Open the `.dmg` and drag **Whisper Loom** into your **Applications** folder.
+3. **First Launch (macOS Gatekeeper):** Because Whisper Loom is free, open-source, and ad-hoc signed (not notarized with a paid Apple Developer ID), macOS may warn you the first time you open it:
+   - Try opening **Whisper Loom** from **Applications**, then go to *System Settings → Privacy & Security* and click **Open Anyway**.
+   - If macOS instead says *"Whisper Loom is damaged and can't be opened"*, open **Terminal** and run:
+     ```bash
+     xattr -dr com.apple.quarantine "/Applications/Whisper Loom.app"
+     ```
+     Then open **Whisper Loom** again from **Applications**.
+4. **Quick AI Setup (2 minutes):**
+   - **Easiest option (Cloud — OpenRouter):** Create an API key at [openrouter.ai/keys](https://openrouter.ai/keys), open **Whisper Loom → Providers → OpenRouter**, paste your key, click **Save Key**, and you're ready to dictate.
+   - **Offline option (Local — oMLX):** If you run [oMLX](https://omlx.ai) locally, choose **Local · oMLX** in **Providers**.
+
+---
+
+## Requirements (Building from Source)
 
 - **macOS** on Apple Silicon (`arm64`)
 - **Node.js** 22+ and **pnpm**
@@ -54,7 +73,7 @@ See [SECURITY.md](SECURITY.md) and [docs/architecture.md](docs/architecture.md) 
 
 ---
 
-## Quick Start
+## Build from Source (For Developers)
 
 ### 1. Clone & Install
 
@@ -72,6 +91,12 @@ Packaging builds a standalone `.app` bundle so macOS permissions are granted dir
 pnpm run package:mac
 rm -rf "/Applications/Whisper Loom.app" && cp -R "release/Whisper Loom-darwin-arm64/Whisper Loom.app" /Applications/
 open "/Applications/Whisper Loom.app"
+```
+
+To also build a distributable `.dmg`, `.zip`, and `SHA256SUMS.txt` under `release/artifacts/`:
+
+```bash
+pnpm run package:release
 ```
 
 ### Or Run in Development Mode
@@ -150,6 +175,8 @@ pnpm run dev            # Build & launch Electron app locally
 pnpm run build          # Compile Swift helper, Electron main/preload, and Vite renderer
 pnpm run build:icon     # Regenerate build/icon.png and build/icon.icns
 pnpm run package:mac    # Build, flip Electron fuses, and ad-hoc sign Whisper Loom.app
+pnpm run package:dmg    # Create .dmg, .zip, and SHA256SUMS.txt in release/artifacts/
+pnpm run package:release # Run package:mac followed by package:dmg
 pnpm run typecheck      # Strict TypeScript check
 pnpm run test           # Run Vitest unit tests
 pnpm run check          # Run typecheck and unit tests together
