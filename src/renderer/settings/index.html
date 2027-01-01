@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whisper Loom</title>
+    <link rel="stylesheet" href="./settings.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Translucent Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-drag" aria-hidden="true"></div>
+
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <defs>
+                <linearGradient id="wl-bg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#132316" />
+                  <stop offset="100%" stop-color="#080f0a" />
+                </linearGradient>
+                <linearGradient id="wl-bar" x1="0" y1="4" x2="0" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fcffb8" />
+                  <stop offset="48%" stop-color="#b4f24c" />
+                  <stop offset="100%" stop-color="#34c764" />
+                </linearGradient>
+              </defs>
+              <rect width="36" height="36" rx="9" fill="url(#wl-bg)" />
+              <path d="M5 18c4.2-6 8.8 6 13 0s8.8 6 13 0" stroke="#7fe83a" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M5 18c4.2 5 8.8-5 13 0s8.8-5 13 0" stroke="#f9eb4a" stroke-opacity="0.45" stroke-width="1.1" stroke-linecap="round" />
+              <rect x="7.5" y="13.5" width="3" height="9" rx="1.5" fill="url(#wl-bar)" />
+              <rect x="12.25" y="9.5" width="3" height="17" rx="1.5" fill="url(#wl-bar)" />
+              <rect x="17" y="6" width="3" height="24" rx="1.5" fill="url(#wl-bar)" />
+              <rect x="21.75" y="10" width="3" height="16" rx="1.5" fill="url(#wl-bar)" />
+              <rect x="26.5" y="13.5" width="3" height="9" rx="1.5" fill="url(#wl-bar)" />
+            </svg>
+          </div>
+          <div class="brand-meta">
+            <span class="brand-name">Whisper Loom</span>
+            <span id="app-version" class="brand-version">v0.1.0</span>
+          </div>
+        </div>
+
+        <nav class="nav" role="tablist" aria-label="Settings navigation" aria-orientation="vertical">
+          <button
+            id="tab-overview"
+            class="nav-item active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-overview"
+            data-tab="overview"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+              <rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+              <rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+              <rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span class="nav-label">Overview</span>
+          </button>
+
+          <button
+            id="tab-providers"
+            class="nav-item"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-providers"
+            data-tab="providers"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 6.5h12M4 13.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="7.5" cy="6.5" r="2" fill="var(--sidebar-icon-bg)" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="12.5" cy="13.5" r="2" fill="var(--sidebar-icon-bg)" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span class="nav-label">Providers</span>
+          </button>
+
+          <button
+            id="tab-dictation"
+            class="nav-item"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-dictation"
+            data-tab="dictation"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="7.2" y="3" width="5.6" height="9" rx="2.8" stroke="currentColor" stroke-width="1.6" />
+              <path d="M4.5 9.8a5.5 5.5 0 0 0 11 0M10 15.3V17.5M7.5 17.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span class="nav-label">Dictation</span>
+          </button>
+
+          <button
+            id="tab-history"
+            class="nav-item"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-history"
+            data-tab="history"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="1.6" />
+              <path d="M10 6.2v4.1l2.8 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="nav-label">History</span>
+            <span id="nav-history-count" class="nav-pill hidden">0</span>
+          </button>
+
+          <button
+            id="tab-permissions"
+            class="nav-item"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-permissions"
+            data-tab="permissions"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 2.8 4.2 5.2v4.4c0 3.7 2.5 6.8 5.8 7.6 3.3-.8 5.8-3.9 5.8-7.6V5.2L10 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="m7.7 10 1.6 1.6 3.2-3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="nav-label">Permissions</span>
+            <span id="nav-perm-dot" class="nav-dot hidden" aria-label="Permissions needed"></span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div id="sidebar-engine-pill" class="engine-pill">
+            <span class="engine-dot" aria-hidden="true"></span>
+            <span id="sidebar-engine-label">Local · oMLX</span>
+          </div>
+          <div class="hotkey-hint">
+            <span>Hold</span>
+            <kbd>Fn</kbd>
+            <span>to speak</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Detail Area -->
+      <div class="main-shell">
+        <header class="pane-header">
+          <div class="pane-header-text">
+            <h1 id="view-title">Overview</h1>
+            <p id="view-subtitle" class="pane-subtitle">Quick controls and live dictation playground</p>
+          </div>
+        </header>
+
+        <main class="pane-content">
+          <!-- ==================== OVERVIEW ==================== -->
+          <section
+            id="panel-overview"
+            class="panel active"
+            role="tabpanel"
+            aria-labelledby="tab-overview"
+          >
+            <div id="setup-banner" class="banner hidden" role="status">
+              <div class="banner-body">
+                <span class="banner-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M10 3.2 2.8 16h14.4L10 3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path d="M10 8v3.5M10 13.7h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div>
+                  <strong id="setup-banner-title">Finish macOS setup</strong>
+                  <p id="setup-banner-desc">Grant Accessibility and Microphone permissions to start dictating globally.</p>
+                </div>
+              </div>
+              <button id="setup-banner-cta" type="button" class="btn btn-primary btn-sm">Open Setup</button>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Active Engine</h2>
+                <button id="overview-manage-providers" type="button" class="btn-text">Configure →</button>
+              </div>
+              <div class="engine-grid" role="radiogroup" aria-label="Active transcription backend">
+                <button id="overview-local-card" type="button" class="engine-card" data-backend="local" role="radio" aria-checked="true">
+                  <div class="engine-card-top">
+                    <span class="engine-card-title">Local (oMLX)</span>
+                    <span class="chip chip-accent">Private</span>
+                  </div>
+                  <span class="engine-card-desc">On-device Apple Silicon or OpenAI-compatible server</span>
+                </button>
+                <button id="overview-or-card" type="button" class="engine-card" data-backend="openrouter" role="radio" aria-checked="false">
+                  <div class="engine-card-top">
+                    <span class="engine-card-title">OpenRouter</span>
+                    <span class="chip">Cloud</span>
+                  </div>
+                  <span class="engine-card-desc">Fast cloud STT &amp; cleanup with live model catalog</span>
+                </button>
+              </div>
+
+              <div class="inline-toggles">
+                <label class="switch-row compact">
+                  <span class="switch-text">
+                    <strong>AI Cleanup</strong>
+                    <small>Polish fillers &amp; punctuation</small>
+                  </span>
+                  <input id="overview-cleanup-toggle" type="checkbox" class="switch" />
+                </label>
+                <label class="switch-row compact">
+                  <span class="switch-text">
+                    <strong>Restore Clipboard</strong>
+                    <small>Keep copied text intact</small>
+                  </span>
+                  <input id="overview-clipboard-toggle" type="checkbox" class="switch" />
+                </label>
+              </div>
+            </div>
+
+            <div class="card playground-card">
+              <div class="card-head">
+                <div>
+                  <h2>Try Dictation Here</h2>
+                  <p class="card-desc">Click inside the box, hold <kbd>Fn</kbd>, speak naturally, then release.</p>
+                </div>
+                <div class="btn-group">
+                  <button id="playground-copy" type="button" class="btn btn-secondary btn-sm">Copy</button>
+                  <button id="playground-clear" type="button" class="btn btn-ghost btn-sm">Clear</button>
+                </div>
+              </div>
+              <textarea
+                id="playground-input"
+                class="playground-textarea"
+                rows="3"
+                placeholder="Click here, hold Fn, speak, and release to see Whisper Loom paste live…"
+              ></textarea>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-label">Dictations</span>
+                <span id="stat-count" class="stat-value">0</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Avg Latency</span>
+                <span id="stat-latency" class="stat-value">—</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Cleanup Mode</span>
+                <span id="stat-cleanup" class="stat-value">Faithful</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Recent Activity</h2>
+                <button id="overview-view-history" type="button" class="btn-text">View all →</button>
+              </div>
+              <ul id="overview-recent-list" class="recent-list">
+                <li class="empty-state">No dictations yet. Hold <kbd>Fn</kbd> to try your first one.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ==================== PROVIDERS ==================== -->
+          <section
+            id="panel-providers"
+            class="panel"
+            role="tabpanel"
+            aria-labelledby="tab-providers"
+            hidden
+          >
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Transcription Backend</h2>
+                  <p class="card-desc">Switch instantly between offline local inference and cloud APIs.</p>
+                </div>
+                <button id="test-conn" type="button" class="btn btn-secondary btn-sm">Test Connection</button>
+              </div>
+
+              <div class="engine-grid" role="radiogroup" aria-label="Configure backend">
+                <button id="prov-local-card" type="button" class="engine-card" data-backend="local" role="radio" aria-checked="true">
+                  <div class="engine-card-top">
+                    <span class="engine-card-title">Local · oMLX</span>
+                    <span class="chip chip-accent">Offline</span>
+                  </div>
+                  <span class="engine-card-desc">oMLX, Ollama, LM Studio, or any OpenAI-compatible endpoint</span>
+                </button>
+                <button id="prov-or-card" type="button" class="engine-card" data-backend="openrouter" role="radio" aria-checked="false">
+                  <div class="engine-card-top">
+                    <span class="engine-card-title">Cloud · OpenRouter</span>
+                    <span class="chip">Fast</span>
+                  </div>
+                  <span class="engine-card-desc">Unified API for Voxtral, Whisper Large v3, and Gemini Flash</span>
+                </button>
+              </div>
+
+              <div id="conn-status" class="status-bar hidden" aria-live="polite"></div>
+            </div>
+
+            <!-- Local Fields -->
+            <div id="local-fields" class="card">
+              <div class="card-head">
+                <h2>Local Server Configuration</h2>
+                <button id="refresh-local-models" type="button" class="btn btn-secondary btn-sm">Refresh Models</button>
+              </div>
+
+              <div class="field">
+                <label for="local-base-url">Base URL</label>
+                <div class="input-row">
+                  <input id="local-base-url" type="url" placeholder="http://localhost:8000/v1" autocomplete="off" />
+                  <button id="save-local-url" type="button" class="btn btn-secondary btn-sm">Apply</button>
+                </div>
+                <span class="field-hint">Works with oMLX or any OpenAI-compatible <code>/v1</code> server.</span>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="local-api-key">API Key</label>
+                  <span id="local-key-badge" class="badge-pill">Optional</span>
+                </div>
+                <div class="input-row">
+                  <div class="password-wrap grow">
+                    <input id="local-api-key" type="password" placeholder="Optional — stored encrypted in Keychain" autocomplete="off" />
+                    <button id="toggle-local-key" type="button" class="eye-btn" aria-label="Show API key" title="Show/hide key">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M2.5 10s2.8-4.5 7.5-4.5S17.5 10 17.5 10s-2.8 4.5-7.5 4.5S2.5 10 2.5 10Z" stroke="currentColor" stroke-width="1.5" />
+                        <circle cx="10" cy="10" r="2.2" stroke="currentColor" stroke-width="1.5" />
+                      </svg>
+                    </button>
+                  </div>
+                  <button id="save-local-key" type="button" class="btn btn-primary btn-sm">Save Key</button>
+                  <button id="clear-local-key" type="button" class="btn btn-ghost btn-sm hidden">Clear</button>
+                </div>
+                <span class="field-hint">Required by oMLX. Leave blank for keyless local servers.</span>
+              </div>
+
+              <div class="model-grid">
+                <div class="field">
+                  <label for="local-stt-model">Speech-to-Text Model</label>
+                  <select id="local-stt-model"></select>
+                  <input id="local-stt-custom" class="custom-model-input hidden" type="text" placeholder="Enter custom STT model ID…" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="local-cleanup-model">AI Cleanup Model</label>
+                  <select id="local-cleanup-model"></select>
+                  <input id="local-cleanup-custom" class="custom-model-input hidden" type="text" placeholder="Enter custom cleanup model ID…" autocomplete="off" />
+                </div>
+              </div>
+            </div>
+
+            <!-- OpenRouter Fields -->
+            <div id="openrouter-fields" class="card hidden">
+              <div class="card-head">
+                <h2>OpenRouter Configuration</h2>
+                <button id="refresh-or-models" type="button" class="btn btn-secondary btn-sm">Refresh Models</button>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="or-api-key">API Key</label>
+                  <span id="or-key-badge" class="badge-pill">Not set</span>
+                </div>
+                <div class="input-row">
+                  <div class="password-wrap grow">
+                    <input id="or-api-key" type="password" placeholder="sk-or-v1-… (encrypted in Keychain)" autocomplete="off" />
+                    <button id="toggle-or-key" type="button" class="eye-btn" aria-label="Show API key" title="Show/hide key">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M2.5 10s2.8-4.5 7.5-4.5S17.5 10 17.5 10s-2.8 4.5-7.5 4.5S2.5 10 2.5 10Z" stroke="currentColor" stroke-width="1.5" />
+                        <circle cx="10" cy="10" r="2.2" stroke="currentColor" stroke-width="1.5" />
+                      </svg>
+                    </button>
+                  </div>
+                  <button id="save-or-key" type="button" class="btn btn-primary btn-sm">Save Key</button>
+                  <button id="clear-or-key" type="button" class="btn btn-ghost btn-sm hidden">Clear</button>
+                </div>
+                <span class="field-hint">Generate a key at <code>openrouter.ai/keys</code>. Stored in macOS Keychain via Electron safeStorage.</span>
+              </div>
+
+              <div class="model-grid">
+                <div class="field">
+                  <label for="or-stt-model">Speech-to-Text Model</label>
+                  <select id="or-stt-model"></select>
+                  <input id="or-stt-custom" class="custom-model-input hidden" type="text" placeholder="e.g. mistralai/voxtral-mini-transcribe-3-1" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="or-cleanup-model">AI Cleanup Model</label>
+                  <select id="or-cleanup-model"></select>
+                  <input id="or-cleanup-custom" class="custom-model-input hidden" type="text" placeholder="e.g. google/gemini-2.5-flash-lite" autocomplete="off" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== DICTATION ==================== -->
+          <section
+            id="panel-dictation"
+            class="panel"
+            role="tabpanel"
+            aria-labelledby="tab-dictation"
+            hidden
+          >
+            <div class="card">
+              <h2>Recognition Language</h2>
+              <div class="field">
+                <label for="language-select">Spoken Language</label>
+                <select id="language-select"></select>
+                <span class="field-hint">Choose <strong>Auto-detect</strong> for multilingual dictation, or pin a language for slightly higher accuracy.</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>AI Cleanup</h2>
+                  <p class="card-desc">Optionally polish transcripts with an LLM. Falls back to raw text on timeout or error.</p>
+                </div>
+                <input id="cleanup-enabled" type="checkbox" class="switch" aria-label="Enable AI Cleanup" />
+              </div>
+
+              <div id="cleanup-controls" class="cleanup-controls">
+                <div class="field">
+                  <span class="field-label">Style Preset</span>
+                  <div class="segmented" role="radiogroup" aria-label="Cleanup preset">
+                    <button type="button" class="seg-btn" data-preset="default">Faithful Clean</button>
+                    <button type="button" class="seg-btn" data-preset="concise">Concise</button>
+                    <button type="button" class="seg-btn" data-preset="formal">Professional</button>
+                    <button type="button" class="seg-btn" data-preset="custom">Custom</button>
+                  </div>
+                  <span id="preset-desc" class="field-hint"></span>
+                </div>
+
+                <div class="field">
+                  <div class="label-row">
+                    <label for="cleanup-prompt">System Prompt</label>
+                    <div class="btn-group">
+                      <button id="reset-prompt" type="button" class="btn-text">Reset Default</button>
+                      <button id="save-prompt" type="button" class="btn btn-secondary btn-sm">Save Prompt</button>
+                    </div>
+                  </div>
+                  <textarea id="cleanup-prompt" rows="4"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Behavior &amp; System</h2>
+              <label class="switch-row">
+                <span class="switch-text">
+                  <strong>Restore Clipboard After Paste</strong>
+                  <small>Saves your previous clipboard text and restores it right after inserting the dictation.</small>
+                </span>
+                <input id="restore-clipboard" type="checkbox" class="switch" />
+              </label>
+              <div class="divider"></div>
+              <label class="switch-row">
+                <span class="switch-text">
+                  <strong>Launch at Login</strong>
+                  <small>Start Whisper Loom quietly in the macOS menu bar when you sign in.</small>
+                </span>
+                <input id="launch-at-login" type="checkbox" class="switch" />
+              </label>
+            </div>
+
+            <div class="card">
+              <h2>Keyboard Shortcuts</h2>
+              <div class="shortcut-list">
+                <div class="shortcut-row">
+                  <span>Start &amp; finish dictation</span>
+                  <span class="keys"><kbd>Hold Fn</kbd> → <kbd>Release</kbd></span>
+                </div>
+                <div class="shortcut-row">
+                  <span>Cancel active dictation</span>
+                  <span class="keys"><kbd>Esc</kbd></span>
+                </div>
+                <div class="shortcut-row">
+                  <span>Normal macOS shortcuts</span>
+                  <span class="keys"><kbd>Fn</kbd> + <kbd>Any key</kbd> <em>(ignored)</em></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== HISTORY ==================== -->
+          <section
+            id="panel-history"
+            class="panel"
+            role="tabpanel"
+            aria-labelledby="tab-history"
+            hidden
+          >
+            <div class="history-toolbar">
+              <div class="search-wrap grow">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6" />
+                  <path d="m13.2 13.2 3.3 3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <input id="history-search" type="search" placeholder="Search polished or raw transcripts…" autocomplete="off" />
+              </div>
+              <button id="clear-history" type="button" class="btn btn-secondary btn-sm">Clear All</button>
+            </div>
+
+            <ul id="history-list" class="history-list">
+              <li class="empty-card">No dictations recorded yet. Hold <kbd>Fn</kbd> anywhere to start.</li>
+            </ul>
+          </section>
+
+          <!-- ==================== PERMISSIONS ==================== -->
+          <section
+            id="panel-permissions"
+            class="panel"
+            role="tabpanel"
+            aria-labelledby="tab-permissions"
+            hidden
+          >
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>macOS Setup Checklist</h2>
+                  <p id="perm-guide-subtitle" class="card-desc">Status refreshes automatically while this window is open.</p>
+                </div>
+                <button id="recheck-perms" type="button" class="btn btn-secondary btn-sm">Recheck</button>
+              </div>
+
+              <div class="perm-item">
+                <div class="perm-info">
+                  <strong id="perm-acc-title">Accessibility</strong>
+                  <p id="perm-acc-desc">Allows Whisper Loom to detect the global <code>Fn</code> key and paste text at your cursor.</p>
+                </div>
+                <div class="perm-right">
+                  <span id="perm-accessibility" class="badge-pill">Checking…</span>
+                  <button id="grant-accessibility" type="button" class="btn btn-primary btn-sm">Grant</button>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="perm-item">
+                <div class="perm-info">
+                  <strong>Microphone</strong>
+                  <p>Used only while you hold <code>Fn</code>. Temporary audio files are deleted immediately after transcription.</p>
+                </div>
+                <div class="perm-right">
+                  <span id="perm-microphone" class="badge-pill">Checking…</span>
+                  <button id="grant-microphone" type="button" class="btn btn-primary btn-sm">Grant</button>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="perm-item">
+                <div class="perm-info">
+                  <strong>Disable Globe / Emoji Popup</strong>
+                  <p>In Keyboard Settings, set <strong>“Press 🌐 key to”</strong> to <strong>Do Nothing</strong> so holding <code>Fn</code> doesn’t open Emoji &amp; Symbols.</p>
+                </div>
+                <div class="perm-right">
+                  <button id="open-keyboard" type="button" class="btn btn-secondary btn-sm">Open Settings</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card note-card">
+              <h3>Privacy Guarantee</h3>
+              <p>Audio is captured only while <code>Fn</code> is held and stored momentarily as a temp WAV file that is deleted immediately on completion or cancel. History stays strictly local on your Mac.</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "name": "whisper-loom",
+  "version": "0.1.0",
+  "description": "Fast, local-first macOS push-to-talk dictation powered by local oMLX or OpenRouter",
+  "license": "MIT",
+  "author": "Preetesh Nayak",
+  "homepage": "https://github.com/prenak/whisper-loom#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prenak/whisper-loom.git"
+  },
+  "bugs": {
+    "url": "https://github.com/prenak/whisper-loom/issues"
+  },
+  "keywords": [
+    "macos",
+    "dictation",
+    "speech-to-text",
+    "push-to-talk",
+    "whisper",
+    "omlx",
+    "openrouter",
+    "electron",
+    "typescript",
+    "swift"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "darwin"
+  ],
+  "main": "dist/main/index.js",
+  "scripts": {
+    "build:helper": "swiftc -O -module-cache-path /tmp/swift-module-cache -framework Cocoa -framework AVFoundation native/macos-helper/main.swift -o native/macos-helper/whisper-loom-helper",
+    "build:icon": "swiftc -O -module-cache-path /tmp/swift-module-cache -framework Cocoa scripts/generate-icon.swift -o /tmp/wl-gen-icon && /tmp/wl-gen-icon build/icon.png && rm -rf /tmp/wl.iconset && mkdir -p /tmp/wl.iconset && sips -z 16 16 build/icon.png --out /tmp/wl.iconset/icon_16x16.png >/dev/null && sips -z 32 32 build/icon.png --out /tmp/wl.iconset/icon_16x16@2x.png >/dev/null && sips -z 32 32 build/icon.png --out /tmp/wl.iconset/icon_32x32.png >/dev/null && sips -z 64 64 build/icon.png --out /tmp/wl.iconset/icon_32x32@2x.png >/dev/null && sips -z 128 128 build/icon.png --out /tmp/wl.iconset/icon_128x128.png >/dev/null && sips -z 256 256 build/icon.png --out /tmp/wl.iconset/icon_128x128@2x.png >/dev/null && sips -z 256 256 build/icon.png --out /tmp/wl.iconset/icon_256x256.png >/dev/null && sips -z 512 512 build/icon.png --out /tmp/wl.iconset/icon_256x256@2x.png >/dev/null && sips -z 512 512 build/icon.png --out /tmp/wl.iconset/icon_512x512.png >/dev/null && cp build/icon.png /tmp/wl.iconset/icon_512x512@2x.png && iconutil -c icns /tmp/wl.iconset -o build/icon.icns && rm -rf /tmp/wl.iconset /tmp/wl-gen-icon",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "build": "pnpm run build:helper && pnpm run build:main && pnpm run build:renderer",
+    "package:mac": "pnpm run build && pnpm run build:icon && node scripts/package-mac.mjs",
+    "dev": "pnpm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "pnpm run typecheck && pnpm run test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@electron/fuses": "^2.1.3",
+    "@electron/packager": "^20.3.1",
+    "@types/node": "^22.13.10",
+    "electron": "^35.0.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.8"
+  }
+}
