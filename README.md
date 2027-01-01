@@ -51,9 +51,11 @@ You do **not** need Node.js, pnpm, Git, or Xcode to use Whisper Loom.
 
 1. **Download** the latest macOS installer (`Whisper-Loom-*-arm64.dmg`) from [GitHub Releases](https://github.com/prenak/whisper-loom/releases/latest) (requires **Apple Silicon Mac**: M1, M2, M3, M4, or newer).
 2. **Install:** Open the `.dmg` and drag **Whisper Loom** into your **Applications** folder.
-3. **First Launch (macOS Gatekeeper):** Because Whisper Loom is free, open-source, and ad-hoc signed (not notarized with a paid Apple Developer ID), macOS may warn you the first time you open it:
-   - Try opening **Whisper Loom** from **Applications**, then go to *System Settings → Privacy & Security* and click **Open Anyway**.
-   - If macOS instead says *"Whisper Loom is damaged and can't be opened"*, open **Terminal** and run:
+3. **First Launch (macOS Gatekeeper):** Because Whisper Loom is free, open-source, and ad-hoc signed (not notarized with a paid Apple Developer ID), macOS will show *"Apple could not verify “Whisper Loom” is free of malware"* the first time you open it. You only need to allow it once:
+   - Click **Done** *(do **not** click **Move to Bin**)*.
+   - Open **System Settings → Privacy & Security**.
+   - Scroll down to the **Security** section and click **Open Anyway** next to **Whisper Loom** → confirm with Touch ID / password → click **Open**.
+   - If macOS instead says *"Whisper Loom is damaged and can't be opened"* (or if you prefer Terminal), run:
      ```bash
      xattr -dr com.apple.quarantine "/Applications/Whisper Loom.app"
      ```
